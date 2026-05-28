@@ -41,8 +41,8 @@ const readerProfile = {
   readingLevel: "intermediate",
 };
 
-const main = () => {
-  const hasReadingDealBreakers = libraryBooks.filter((book) => {
+const readingDealBreakers = () => {
+  return libraryBooks.filter((book) => {
     const dealBreakers = book.contentWarnings.some(
       (content) =>
         book.pageCount > readerProfile.maxPages ||
@@ -50,6 +50,10 @@ const main = () => {
     );
     return !dealBreakers;
   });
+};
+
+const main = () => {
+  const hasReadingDealBreakers = readingDealBreakers();
 
   console.log(hasReadingDealBreakers);
 };
